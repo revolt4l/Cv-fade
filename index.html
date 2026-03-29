@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fakuade Oluwanifemi Faith – Physiotherapist CV</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --teal-dark:   #0D5C6B;
+    --teal-mid:    #1A7A8A;
+    --teal-light:  #22A0B4;
+    --teal-pale:   #E8F6F8;
+    --teal-accent: #3BBFD4;
+    --gold:        #C9A84C;
+    --white:       #FFFFFF;
+    --off-white:   #F7FAFB;
+    --text-dark:   #1A1F2E;
+    --text-mid:    #3D4A5C;
+    --text-light:  #6B7A8D;
+    --sidebar-w:   200px;
+  }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP HEADER BAR ─────────────────────────────── */
+  .header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 60%, var(--teal-light) 100%);
+    padding: 18px 26px 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: 60px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .header-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2.5px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 26px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .header-info { flex: 1; }
+
+  .header-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+
+  .header-title {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--teal-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 3px;
+  }
+
+  .header-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+
+  .contact-icon {
+    width: 14px; height: 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ── DECORATIVE PULSE LINE ──────────────────────── */
+  .pulse-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal-dark) 0%, var(--teal-accent) 40%, var(--gold) 60%, var(--teal-accent) 80%, var(--teal-dark) 100%);
+  }
+
+  /* ── BODY LAYOUT ────────────────────────────────── */
+  .body-wrap {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ────────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--teal-dark);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section-title {
+    font-size: 7.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--teal-accent);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .sidebar-section-title .title-icon {
+    margin-right: 4px;
+  }
+
+  /* Skills */
+  .skill-group-label {
+    font-size: 7px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    margin-top: 6px;
+  }
+  .skill-group-label:first-child { margin-top: 0; }
+
+  .skill-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.88);
+    font-size: 7.5px;
+    padding: 2.5px 6px;
+    border-radius: 10px;
+    margin: 1.5px 1.5px;
+    border: 1px solid rgba(255,255,255,0.1);
+    line-height: 1.3;
+  }
+
+  /* Cert items */
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .cert-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .cert-text {
+    font-size: 7.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.4;
+  }
+
+  /* Education sidebar */
+  .edu-item {
+    margin-bottom: 8px;
+  }
+  .edu-degree {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 7px;
+    color: var(--teal-accent);
+    margin-top: 1px;
+  }
+  .edu-detail {
+    font-size: 7px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 1px;
+  }
+
+  /* Healthcare cross decoration */
+  .sidebar-deco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0 0;
+  }
+  .cross-svg { opacity: 0.08; }
+
+  /* ── MAIN CONTENT ───────────────────────────────── */
+  .main {
+    flex: 1;
+    padding: 14px 18px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  /* Summary */
+  .summary-box {
+    background: var(--teal-pale);
+    border-left: 3px solid var(--teal-mid);
+    padding: 8px 10px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+  }
+  .summary-box p {
+    font-size: 7.8px;
+    line-height: 1.6;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  /* Section */
+  .section { margin-bottom: 11px; }
+
+  .section-title {
+    font-size: 8.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--teal-dark);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--teal-mid), transparent);
+    border-radius: 2px;
+  }
+
+  /* Job entries */
+  .job { margin-bottom: 8px; }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .job-title-wrap { flex: 1; }
+
+  .job-title {
+    font-size: 8.2px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .job-org {
+    font-size: 7.5px;
+    font-weight: 500;
+    color: var(--teal-mid);
+    margin-top: 1px;
+  }
+
+  .job-date {
+    font-size: 7px;
+    font-weight: 500;
+    color: white;
+    background: var(--teal-mid);
+    padding: 2px 6px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .job-bullets {
+    margin-top: 3px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .job-bullets li {
+    font-size: 7.5px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    padding-left: 10px;
+    position: relative;
+    margin-bottom: 1px;
+  }
+
+  .job-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--teal-accent);
+  }
+
+  /* Research */
+  .research-item {
+    margin-bottom: 5px;
+    padding: 5px 8px;
+    background: var(--off-white);
+    border-radius: 4px;
+    border-left: 2.5px solid var(--gold);
+  }
+  .research-label {
+    font-size: 7px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  .research-text {
+    font-size: 7.5px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Volunteer */
+  .vol-item {
+    margin-bottom: 6px;
+  }
+  .vol-title {
+    font-size: 7.8px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .vol-desc {
+    font-size: 7.5px;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-top: 1px;
+  }
+
+  /* Bottom footer strip */
+  .footer {
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal-accent), var(--gold));
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────── -->
+<div class="header">
+  <div class="header-avatar">OF</div>
+  <div class="header-info">
+    <div class="header-name">Fakuade Oluwanifemi Faith</div>
+    <div class="header-title">Physiotherapist &nbsp;·&nbsp; PT</div>
+  </div>
+  <div class="header-contacts">
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <span>09033021423</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉</div>
+      <span>fakuadenifemi@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <span>Ibadan, Oyo State, Nigeria</span>
+    </div>
+  </div>
+</div>
+
+<!-- Pulse line -->
+<div class="pulse-bar"></div>
+
+<!-- ── BODY ───────────────────────────────── -->
+<div class="body-wrap">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Skills -->
+    <div>
+      <div class="sidebar-section-title">⚕ Clinical Skills</div>
+      <div class="skill-group-label">Assessment & Therapy</div>
+      <div>
+        <span class="skill-tag">Patient Assessment</span>
+        <span class="skill-tag">Treatment Planning</span>
+        <span class="skill-tag">Manual Therapy</span>
+        <span class="skill-tag">Electrotherapy</span>
+        <span class="skill-tag">Therapeutic Exercise</span>
+        <span class="skill-tag">Gait Training</span>
+        <span class="skill-tag">ACBT &amp; Spirometry</span>
+        <span class="skill-tag">Play Therapy</span>
+        <span class="skill-tag">Patient Education</span>
+        <span class="skill-tag">HEP Design</span>
+      </div>
+      <div class="skill-group-label">Specialties</div>
+      <div>
+        <span class="skill-tag">Orthopaedics</span>
+        <span class="skill-tag">Neurology</span>
+        <span class="skill-tag">Paediatrics</span>
+        <span class="skill-tag">Geriatrics</span>
+        <span class="skill-tag">Women's Health</span>
+        <span class="skill-tag">Cardiopulmonary</span>
+        <span class="skill-tag">Perioperative</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">◈ Professional Skills</div>
+      <div>
+        <span class="skill-tag">Critical Thinking</span>
+        <span class="skill-tag">Clinical Reasoning</span>
+        <span class="skill-tag">Team Collaboration</span>
+        <span class="skill-tag">Empathy &amp; Care</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Organization</span>
+        <span class="skill-tag">Works Under Pressure</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="sidebar-section-title">✦ Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">B.PT – Physiotherapy</div>
+        <div class="edu-school">Bowen University, Iwo</div>
+        <div class="edu-detail">2017 – 2023 · 2nd Class Upper</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">West African Senior School Cert.</div>
+        <div class="edu-school">Maverick College, Ibadan</div>
+        <div class="edu-detail">2010 – 2016</div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="sidebar-section-title">★ Certifications</div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-text">Cert. of Participation – Pink October Programme</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-text">Cert. of Participation – Education Tour Programme</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-text">Cert. of Participation – Medical &amp; Education NYSC CDS</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot" style="background:#3BBFD4;"></div>
+        <div class="cert-text" style="color:rgba(255,255,255,0.95); font-weight:500;">Cert. of Excellence – Executive Member, Medical &amp; Education CDS</div>
+      </div>
+    </div>
+
+    <!-- Deco -->
+    <div class="sidebar-deco">
+      <svg class="cross-svg" width="60" height="60" viewBox="0 0 60 60" fill="white">
+        <rect x="22" y="4" width="16" height="52" rx="4"/>
+        <rect x="4" y="22" width="52" height="16" rx="4"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- Summary -->
+    <div class="summary-box">
+      <p>Compassionate, evidence-based Physiotherapist with broad clinical experience across orthopaedic, neurological, paediatric, geriatric, cardiopulmonary, and women's health settings. Skilled in conducting comprehensive patient assessments, formulating individualized rehabilitation plans, and applying manual therapy, electrotherapy, and therapeutic exercise. Dedicated to delivering patient-centered care and contributing effectively within multidisciplinary healthcare teams to improve patient mobility, reduce pain, and enhance quality of life.</p>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="section">
+      <div class="section-title">Work Experience</div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-wrap">
+            <div class="job-title">Junior Physiotherapist</div>
+            <div class="job-org">Muslim Medical Foundation, Saki, Oyo State</div>
+          </div>
+          <div class="job-date">Jul 2025 – Present</div>
+        </div>
+        <ul class="job-bullets">
+          <li>Conduct independent patient assessments and establish physical diagnoses using clinical examination and evidence-based clinical reasoning.</li>
+          <li>Design personalized treatment plans to improve mobility, manage pain, and optimize rehabilitation outcomes; introduced structured protocols that improved workflow and reduced wait times.</li>
+          <li>Collaborate with interdisciplinary healthcare teams and lead community physiotherapy awareness programs in schools and communities.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-wrap">
+            <div class="job-title">Intern Physiotherapist</div>
+            <div class="job-org">OAU Teaching Hospitals – Wesley Guild Hospital, Ilesha</div>
+          </div>
+          <div class="job-date">Mar 2024 – Mar 2025</div>
+        </div>
+        <ul class="job-bullets">
+          <li>Assessed and treated patients across orthopaedic, neurological, paediatric, geriatric, and cardiopulmonary units; managed 10–15 patients daily.</li>
+          <li>Applied manual therapy, therapeutic exercises, and electrotherapy modalities; maintained accurate patient records and participated in ward rounds and case presentations.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-wrap">
+            <div class="job-title">Clinical Physiotherapy Student (Specialty &amp; Rotational Postings)</div>
+            <div class="job-org">Bowen University Teaching Hospital, Ogbomoso &nbsp;|&nbsp; UCH Ibadan</div>
+          </div>
+          <div class="job-date">Nov 2021 – Sep 2023</div>
+        </div>
+        <ul class="job-bullets">
+          <li>Rotated through Neurology, Orthopaedics, Paediatrics, Cardiopulmonary, Women's Health, Surgery, Geriatrics, Neuro-Surgery, and Community units across BUTH and UCH.</li>
+          <li>Assisted in managing 7–15 patients daily; applied gait training, ACBT, Incentive Spirometry, play therapy, and electrotherapy under supervision.</li>
+          <li>Educated patients on home exercise programs, perioperative pain management, and safe physical activity during and after pregnancy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Research -->
+    <div class="section">
+      <div class="section-title">Research &amp; Projects</div>
+      <div class="research-item">
+        <div class="research-label">Undergraduate Thesis</div>
+        <div class="research-text">Association Among Smartphone Addiction, Activity Limitation and Musculoskeletal Pain Among Undergraduates of Bowen University, Iwo</div>
+      </div>
+      <div class="research-item">
+        <div class="research-label">Ongoing Research &nbsp;·&nbsp; 2026 – Present</div>
+        <div class="research-text">Antepartum Depression and Associated Factors: A Review of Literature</div>
+      </div>
+    </div>
+
+    <!-- Volunteer -->
+    <div class="section">
+      <div class="section-title">Volunteer Experience</div>
+      <div class="vol-item">
+        <div class="vol-title">Speaker &amp; Volunteer – Medical and Education NYSC CDS Group</div>
+        <div class="vol-desc">Educated market women on breast cancer detection during Pink October; conducted menstrual hygiene sessions in secondary schools.</div>
+      </div>
+      <div class="vol-item">
+        <div class="vol-title">Executive Member (Lecture Coordinator I) – Medical and Education CDS Group</div>
+        <div class="vol-desc">Led educational outreach tours in secondary schools (career guidance, health &amp; hygiene education); organized inter-school quiz competitions for senior students.</div>
+      </div>
+      <div class="vol-item">
+        <div class="vol-title">Final Year Financial Secretary (Volunteer Leadership Role)</div>
+        <div class="vol-desc">Managed departmental financial records and supported student union administrative activities.</div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /body-wrap -->
+
+<div class="footer"></div>
+
+</body>
+</html>
